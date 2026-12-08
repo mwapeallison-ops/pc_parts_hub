@@ -1,0 +1,6 @@
+database.php
+*.env
+*backup*.sql
+127_0_0_1.sql
+setup_admin.php
+setup_admin_fixed.php

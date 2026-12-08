@@ -1,0 +1,5 @@
+# Do not serve SQL or local documentation directly from Apache.
+<FilesMatch "\.(sql|txt)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

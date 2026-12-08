@@ -1,0 +1,45 @@
+PC PARTS HUB - PROJECT SUMMARY
+Mwape Allison | CS 3311
+
+Purpose
+A simple computer parts store inspired by the layout of PCPartPicker.
+Customers choose parts by category, view a build total, and place orders.
+
+Frontend
+HTML: forms, navigation, a parts catalog table, and a build list table.
+CSS (style.css): dark navigation, simple blue buttons, sidebar and tables.
+JavaScript (script.js): search, category and compatibility filters, price sorting.
+
+PHP
+index.php: reads inventory from MySQL and displays the parts table.
+cart.php: the build list and shopping cart. Groups selected parts by category,
+shows empty component slots, and lets users change quantities or remove parts.
+cart_functions.php: retrieves cart items, calculates totals, and locks user rows.
+compatibility.php: reads socket, memory and size from specifications and
+checks selected parts. The catalog hides conflicts; cart and checkout reject
+conflicts on the server.
+login.php / register.php / logout.php: customer accounts and sessions.
+auth.php: login, role checks, CSRF tokens and HTML escaping.
+database.php: connects to MySQL using PDO.
+layout.php: shared navigation and page structure.
+checkout.php: validates inventory, saves the order, reduces stock and clears cart.
+orders.php: displays the customer's order history.
+admin.php: add, edit and hide products; update stock and prices.
+admin_orders.php: update order statuses.
+setup_admin.php: create administrator accounts from the command line.
+
+MySQL (schema.sql)
+users stores accounts; categories groups components; products stores inventory;
+cart_items stores selected parts; orders and order_items store order history.
+Foreign keys connect the tables. The existing simple database is reused. upgrade_compatibility.sql adds
+sample Intel, DDR4 and compact-case listings and fills missing sample sizes.
+
+Presentation
+Log in, choose Ryzen 5 7600, and show that the Intel B760 board is blocked.
+Select the B650 motherboard, DDR5 RAM and ATX case, then check out.
+Log in as administrator and demonstrate updating stock or price.
+
+Scope
+Basic socket, RAM and motherboard/case size checks only. No full PC validation,
+retailer comparison or online payments. Individual purchases are still allowed.
+Plain JavaScript rather than React. Full database testing needs XAMPP.
